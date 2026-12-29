@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameZoneTVeker — Программы и ISO Windows</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23160d2b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%239b6dff' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23efe9ff' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700'%3EGZ%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0c0718;
+      --bg-2: #160d2b;
+      --card: #1d1238;
+      --card-hover: #26174a;
+      --border: #3d2775;
+      --text: #f4f0ff;
+      --muted: #b2a5d6;
+      --accent: #9b6dff;
+      --accent-2: #4ef2c2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(155, 109, 255, 0.35), transparent 55%),
+        linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 55%);
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      background: rgba(29, 18, 56, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+
+    .badge {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(78, 242, 194, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(78, 242, 194, 0.35);
+    }
+
+    .hero { text-align: center; padding: 52px 12px 32px; }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); letter-spacing: -0.02em; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 660px; margin: 0 auto 24px; line-height: 1.6; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn, .search-input {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .tab-btn { cursor: pointer; transition: 0.15s; }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .search-input { min-width: 240px; outline: none; }
+    .search-input:focus { border-color: var(--accent-2); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+
+    .meta { font-size: 12px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.06em; }
+    .card h2 { font-size: 19px; margin-top: 4px; }
+    .card p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), #6b42e8);
+      color: #fff;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 14px;
+    }
+
+    .note {
+      margin-top: 32px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(29, 18, 56, 0.65);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    code { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img alt="GZ" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23281752'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='24' font-weight='700'%3EGZ%3C/text%3E%3C/svg%3E" />
+        <span>GameZoneTVeker</span>
+      </div>
+      <span class="badge">v1.0 • --onedir</span>
+    </header>
+
+    <section class="hero">
+      <h1>Скачать GameZoneTVeker и образы Windows</h1>
+      <p>Тёмно-фиолетовый каталог для твоих сборок, утилит и ISO-образов. Подставь свои ссылки на архивы и образы в массив <code>ITEMS</code> внутри файла.</p>
+
+      <div class="controls">
+        <button class="tab-btn active" data-cat="all">Все</button>
+        <button class="tab-btn" data-cat="tweaker">Твикеры</button>
+        <button class="tab-btn" data-cat="iso">ISO Windows</button>
+        <button class="tab-btn" data-cat="tools">Утилиты</button>
+        <input id="search" class="search-input" type="search" placeholder="Поиск по названию..." />
+      </div>
+    </section>
+
+    <main id="grid" class="grid"></main>
+
+    <div class="note">
+      <strong>Как подключить реальные файлы:</strong> положи архив <code>GameZoneTVeker_App.zip</code> рядом с <code>index.html</code> или укажи ссылку на релиз GitHub. Для ISO-образов Windows обязательно публикуй контрольные суммы SHA-256, чтобы пользователи проверяли целостность файла.
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        title: "GameZoneTVeker (--onedir)",
+        cat: "tweaker",
+        tag: "Твикер • ZIP",
+        desc: "Сборка в тёмно-фиолетовом стиле с вкладками Windows Update, UWP, Диспетчер задач и Инфо о ПК.",
+        href: "./GameZoneTVeker_App.zip",
+        cta: "Скачать архив"
+      },
+      {
+        title: "Windows 11 Pro (ISO шаблон)",
+        cat: "iso",
+        tag: "ISO • x64",
+        desc: "Слот под твой образ Windows 11. Замени ссылку на проверенный источник или собственный релиз.",
+        href: "#iso-win11",
+        cta: "Ссылка на ISO"
+      },
+      {
+        title: "Windows 10 LTSC / Pro (ISO шаблон)",
+        cat: "iso",
+        tag: "ISO • x64",
+        desc: "Слот под образ Windows 10 для тестов в VirtualBox и настройки окружения.",
+        href: "#iso-win10",
+        cta: "Ссылка на ISO"
+      },
+      {
+        title: "SHA-256 Checker Helper",
+        cat: "tools",
+        tag: "Утилита • PowerShell",
+        desc: "Копирует команду Get-FileHash для проверки скачанного .exe или .iso перед запуском.",
+        href: "#hash",
+        cta: "Копировать команду",
+        copyCmd: 'Get-FileHash .\\GameZoneTVeker_App.zip -Algorithm SHA256'
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    let activeCat = "all";
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = ITEMS.filter(item => {
+        const okCat = activeCat === "all" || item.cat === activeCat;
+        const okQ = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      grid.innerHTML = list.map((item, idx) => `
+        <article class="card">
+          <div>
+            <div class="meta">${item.tag}</div>
+            <h2>${item.title}</h2>
+            <p>${item.desc}</p>
+          </div>
+          <a class="dl-btn" href="${item.href}" data-idx="${idx}">${item.cta}</a>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-idx]").forEach(btn => {
+        const item = list[Number(btn.dataset.idx)];
+        if (item && item.copyCmd) {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            navigator.clipboard?.writeText(item.copyCmd);
+            btn.textContent = "Скопировано!";
+            setTimeout(() => { btn.textContent = item.cta; }, 1400);
+          });
+        }
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    search.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
